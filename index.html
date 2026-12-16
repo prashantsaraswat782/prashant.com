@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>PRASHANT ENTERPRISES – Women's Sarees & Kurtis</title>
+<link rel="icon" type="png" href="logo.png" />
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --crimson: #8a9b1b;
+    --gold: #c8973a;
+    --deep: #1a0a0f;
+    --cream: #fdf6ec;
+    --blush: #f5e6d3;
+    --text: #3a1a1a;
+    --muted: #7a5a5a;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--deep);
+    padding: 0 5vw;
+    position: sticky; top: 0; z-index: 100;
+    box-shadow: 0 2px 20px rgba(0,0,0,.5);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(200,151,58,.25);
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    text-decoration: none;
+  }
+  .logo-img {
+    width: 54px;
+    height: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    background: #fff;
+    box-shadow: 0 2px 10px rgba(200,151,58,.35);
+    flex-shrink: 0;
+  }
+  .logo { display: flex; flex-direction: column; }
+  .logo-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.65rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  .logo-sub {
+    font-size: .62rem; color: rgba(200,151,58,.7);
+    letter-spacing: 4px; text-transform: uppercase; margin-top: 3px;
+  }
+  .header-actions { display: flex; gap: 18px; align-items: center; }
+  .btn-cart {
+    background: var(--crimson); color: #fff;
+    border: none; padding: 8px 20px; border-radius: 30px;
+    font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 600;
+    cursor: pointer; display: flex; align-items: center; gap: 7px;
+    transition: background .2s;
+  }
+  .btn-cart:hover { background: #c22540; }
+  .cart-count {
+    background: var(--gold); color: var(--deep);
+    border-radius: 50%; width: 18px; height: 18px;
+    font-size: .65rem; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  nav {
+    display: flex; gap: 0; padding: 0;
+  }
+  nav a {
+    color: rgba(255,255,255,.75); text-decoration: none;
+    font-size: .8rem; font-weight: 500; letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 12px 18px; display: block;
+    transition: color .2s;
+    position: relative;
+  }
+  nav a::after {
+    content: ''; position: absolute; bottom: 0; left: 18px; right: 18px;
+    height: 2px; background: var(--gold);
+    transform: scaleX(0); transition: transform .2s;
+  }
+  nav a:hover { color: var(--gold); }
+  nav a:hover::after { transform: scaleX(1); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--deep) 0%,#c9488d 50%, #c4144c 100%);
+    position: relative; overflow: hidden;
+    min-height: 88vh;
+    display: flex; align-items: center;
+    padding: 60px 5vw;
+  }
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 80%, rgba(200,151,58,.12) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(155,27,48,.25) 0%, transparent 50%);
+    pointer-events: none;
+  }
+  .hero-mandala {
+    position: absolute; right: -60px; top: 50%; transform: translateY(-50%);
+    width: 600px; height: 600px; opacity: .06;
+    background: conic-gradient(from 0deg, var(--gold), var(--crimson), var(--gold), var(--crimson), var(--gold));
+    border-radius: 50%;
+  }
+  .hero-content { position: relative; z-index: 2; max-width: 560px; }
+  .hero-badge {
+    display: inline-block;
+    background: rgba(200,151,58,.15);
+    border: 1px solid rgba(200,151,58,.4);
+    color: var(--gold); font-size: .7rem; letter-spacing: 4px;
+    text-transform: uppercase; padding: 6px 18px; border-radius: 30px;
+    margin-bottom: 24px;
+    animation: fadeUp .6s ease both;
+  }
+  .hero-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 6vw, 4.2rem);
+    color: var(--white); line-height: 1.15; font-weight: 700;
+    animation: fadeUp .7s .1s ease both;
+  }
+  .hero-title em { color: var(--gold); font-style: italic; }
+  .hero-desc {
+    color: rgba(255,255,255,.6); font-size: .95rem; line-height: 1.8;
+    margin: 22px 0 36px;
+    animation: fadeUp .7s .2s ease both;
+  }
+  .hero-btns { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp .7s .3s ease both; }
+  .btn-primary {
+    background: var(--gold); color: var(--deep);
+    border: none; padding: 14px 32px; border-radius: 40px;
+    font-weight: 700; font-size: .9rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: transform .15s, box-shadow .15s;
+    box-shadow: 0 4px 20px rgba(200,151,58,.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(200,151,58,.5); }
+  .btn-outline {
+    background: transparent; color: var(--white);
+    border: 1px solid rgba(255,255,255,.35); padding: 14px 32px; border-radius: 40px;
+    font-weight: 500; font-size: .9rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: border-color .15s, color .15s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 52px;
+    animation: fadeUp .7s .4s ease both;
+    border-top: 1px solid rgba(255,255,255,.1); padding-top: 28px;
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--gold); font-weight: 700; }
+  .stat-label { font-size: .72rem; color: rgba(255,255,255,.45); letter-spacing: 1px; text-transform: uppercase; }
+
+  /* ── BANNER STRIP ── */
+  .offer-strip {
+    background: var(--gold); color: var(--deep);
+    text-align: center; padding: 10px;
+    font-size: .8rem; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* ── SECTION HEADERS ── */
+  .section { padding: 80px 5vw; }
+  .section-header { text-align: center; margin-bottom: 52px; }
+  .section-tag {
+    font-size: .7rem; letter-spacing: 4px; text-transform: uppercase;
+    color: var(--crimson); font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    color: var(--text); margin-top: 8px; line-height: 1.2;
+  }
+  .section-divider {
+    width: 60px; height: 3px;
+    background: linear-gradient(90deg, var(--crimson), var(--gold));
+    margin: 16px auto 0; border-radius: 3px;
+  }
+
+  /* ── CATEGORY CARDS ── */
+  .categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px; }
+  .cat-card {
+    border-radius: 16px; overflow: hidden; position: relative; cursor: pointer;
+    aspect-ratio: 3/4;
+    background: var(--blush);
+    box-shadow: 0 4px 20px rgba(0,0,0,.08);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .cat-card:hover { transform: translateY(-6px); box-shadow: 0 14px 40px rgba(0,0,0,.15); }
+  .cat-img {
+    width: 100%; height: 100%; object-fit: cover;
+    transition: transform .4s;
+  }
+  .cat-card:hover .cat-img { transform: scale(1.07); }
+  .cat-overlay {
+    position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(26,10,15,.85) 0%, transparent 60%);
+    display: flex; flex-direction: column; justify-content: flex-end; padding: 24px;
+  }
+  .cat-title { font-family: 'Playfair Display', serif; color: #fff; font-size: 1.3rem; font-weight: 700; }
+  .cat-count { color: var(--gold); font-size: .75rem; margin-top: 4px; }
+
+  /* ── PRODUCT GRID ── */
+  .products { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 24px; }
+  .product-card {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    box-shadow: 0 2px 16px rgba(0,0,0,.06);
+    transition: transform .25s, box-shadow .25s;
+    position: relative;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 36px rgba(0,0,0,.12); }
+  .product-img-wrap { position: relative; aspect-ratio: 3/4; overflow: hidden; background: var(--blush); }
+  .product-img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+  .product-card:hover .product-img { transform: scale(1.06); }
+  .product-badge {
+    position: absolute; top: 12px; left: 12px;
+    background: var(--crimson); color: #fff;
+    font-size: .65rem; font-weight: 700; letter-spacing: 1px;
+    padding: 4px 10px; border-radius: 20px; text-transform: uppercase;
+  }
+  .badge-new { background: hsl(150, 65%, 29%); }
+  .badge-hot { background: #c5009e; }
+  .wishlist-btn {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(255,255,255,.9); border: none; border-radius: 50%;
+    width: 34px; height: 34px; cursor: pointer; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s;
+  }
+  .wishlist-btn:hover { background: #fff; }
+  .wishlist-btn.active { color: var(--crimson); }
+  .product-info { padding: 16px 18px 20px; }
+  .product-name { font-weight: 600; font-size: .9rem; margin-bottom: 4px; color: var(--text); }
+  .product-fabric { font-size: .72rem; color: var(--muted); margin-bottom: 10px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--crimson); }
+  .price-original { font-size: .75rem; color: var(--muted); text-decoration: line-through; margin-left: 6px; font-family: 'Poppins'; font-weight: 400; }
+  .add-btn {
+    background: var(--deep); color: #fff;
+    border: none; border-radius: 8px; padding: 7px 14px;
+    font-size: .75rem; font-weight: 600; cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    transition: background .15s;
+  }
+  .add-btn:hover { background: var(--crimson); }
+
+  /* ── OFFER BANNER ── */
+  .offer-banner {
+    background: linear-gradient(135deg, var(--deep), #3d0a15);
+    border-radius: 20px; padding: 56px 5vw; text-align: center;
+    position: relative; overflow: hidden; margin: 0 5vw;
+  }
+  .offer-banner::before {
+    content: '✦ ✦ ✦';
+    position: absolute; top: 20px; left: 50%; transform: translateX(-50%);
+    color: rgba(200,151,58,.2); font-size: 2rem; letter-spacing: 20px;
+  }
+  .offer-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem); color: #fff; font-weight: 700;
+  }
+  .offer-banner h2 span { color: var(--gold); }
+  .offer-banner p { color: rgba(255,255,255,.6); margin: 14px 0 28px; font-size: .95rem; }
+
+  /* ── FEATURES ── */
+  .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 24px; }
+  .feature-card {
+    text-align: center; padding: 36px 24px;
+    background: #fff; border-radius: 16px;
+    box-shadow: 0 2px 16px rgba(0,0,0,.05);
+    border-bottom: 3px solid transparent;
+    transition: border-color .2s, transform .2s;
+  }
+  .feature-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+  .feature-icon { font-size: 2.2rem; margin-bottom: 14px; }
+  .feature-title { font-weight: 700; font-size: .95rem; margin-bottom: 8px; }
+  .feature-desc { font-size: .8rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── CONTACT ── */
+  .contact-section {
+    background: var(--blush); padding: 80px 5vw;
+  }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+  .contact-info h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; margin-bottom: 28px; color: var(--text);
+  }
+  .contact-item { display: flex; gap: 14px; align-items: flex-start; margin-bottom: 20px; }
+  .contact-icon { font-size: 1.3rem; margin-top: 2px; }
+  .contact-label { font-size: .7rem; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 3px; }
+  .contact-value { font-weight: 600; color: var(--text); }
+  .contact-value a { color: var(--crimson); text-decoration: none; }
+  .contact-form { background: #fff; border-radius: 20px; padding: 36px; box-shadow: 0 4px 24px rgba(0,0,0,.07); }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; margin-bottom: 24px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { margin-bottom: 18px; }
+  .form-group label { font-size: .75rem; font-weight: 600; color: var(--muted); letter-spacing: .5px; display: block; margin-bottom: 6px; }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; border: 1.5px solid #e8d8c8; border-radius: 10px;
+    padding: 11px 14px; font-family: 'Poppins', sans-serif; font-size: .85rem;
+    background: var(--cream); color: var(--text);
+    transition: border-color .2s;
+    outline: none;
+  }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 90px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep); color: rgba(255,255,255,.6);
+    padding: 60px 5vw 28px;
+  }
+  .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 48px; }
+  .footer-brand-head { display: flex; align-items: center; gap: 14px; }
+  .footer-logo-img {
+    width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
+    border: 2px solid var(--gold); background: #fff; flex-shrink: 0;
+  }
+  .footer-brand .logo-name { font-size: 1.35rem; }
+  .footer-brand p { font-size: .8rem; line-height: 1.8; margin-top: 14px; }
+  footer h4 { color: #fff; font-size: .85rem; letter-spacing: 2px; text-transform: uppercase; margin-bottom: 18px; font-weight: 600; }
+  footer ul { list-style: none; }
+  footer ul li { margin-bottom: 10px; }
+  footer ul li a { color: rgba(255,255,255,.55); text-decoration: none; font-size: .82rem; transition: color .15s; }
+  footer ul li a:hover { color: var(--gold); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-top: 24px; display: flex; justify-content: space-between; align-items: center;
+    font-size: .75rem; flex-wrap: wrap; gap: 12px;
+  }
+  .footer-bottom span { color: var(--gold); }
+
+  /* ── CART SIDEBAR ── */
+  .cart-overlay {
+    position: fixed; inset: 0; background: rgba(0,0,0,.5);
+    z-index: 200; opacity: 0; pointer-events: none; transition: opacity .3s;
+  }
+  .cart-overlay.open { opacity: 1; pointer-events: all; }
+  .cart-sidebar {
+    position: fixed; top: 0; right: 0; bottom: 0; width: 380px;
+    background: #fff; z-index: 201; transform: translateX(100%);
+    transition: transform .35s ease; display: flex; flex-direction: column;
+    box-shadow: -4px 0 40px rgba(0,0,0,.15);
+  }
+  .cart-sidebar.open { transform: translateX(0); }
+  .cart-head {
+    padding: 24px; border-bottom: 1px solid #f0e0d0;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .cart-head h3 { font-family: 'Playfair Display', serif; font-size: 1.3rem; }
+  .close-btn { background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--muted); }
+  .cart-items { flex: 1; overflow-y: auto; padding: 20px; }
+  .cart-empty { text-align: center; padding: 60px 0; color: var(--muted); }
+  .cart-empty .empty-icon { font-size: 3rem; margin-bottom: 12px; }
+  .cart-item { display: flex; gap: 14px; padding: 14px 0; border-bottom: 1px solid #f5ece3; }
+  .cart-item-img { width: 70px; height: 90px; object-fit: cover; border-radius: 8px; background: var(--blush); }
+  .cart-item-info { flex: 1; }
+  .cart-item-name { font-weight: 600; font-size: .85rem; }
+  .cart-item-price { color: var(--crimson); font-weight: 700; margin-top: 4px; }
+  .cart-item-qty { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+  .qty-btn { background: var(--blush); border: none; border-radius: 50%; width: 26px; height: 26px; cursor: pointer; font-size: 1rem; display: flex; align-items: center; justify-content: center; }
+  .cart-footer { padding: 20px; border-top: 1px solid #f0e0d0; }
+  .cart-total { display: flex; justify-content: space-between; font-weight: 700; font-size: 1.1rem; margin-bottom: 16px; }
+  .checkout-btn {
+    width: 100%; background: var(--crimson); color: #fff;
+    border: none; padding: 16px; border-radius: 12px;
+    font-weight: 700; font-size: 1rem; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: background .15s;
+  }
+  .checkout-btn:hover { background: hsl(350, 68%, 45%); }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed; bottom: 30px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--deep); color: #fff; padding: 14px 28px; border-radius: 40px;
+    font-size: .85rem; font-weight: 600; z-index: 300;
+    transition: transform .3s ease; pointer-events: none;
+    border-left: 4px solid var(--gold);
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* ── FILTER TABS ── */
+  .filter-tabs { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 40px; }
+  .filter-tab {
+    background: #fff; border: 1.5px solid #e8d0c0; border-radius: 30px;
+    padding: 8px 22px; font-size: .82rem; font-weight: 500; cursor: pointer;
+    font-family: 'Poppins', sans-serif; transition: all .2s;
+    color: var(--muted);
+  }
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--crimson); color: #fff; border-color: var(--crimson);
+  }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 768px) {
+    .logo-img { width: 42px; height: 42px; }
+    .logo-name { font-size: 1.25rem; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+    .cart-sidebar { width: 100%; }
+    nav { overflow-x: auto; }
+    .hero-stats { gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- OFFER STRIP -->
+<div class="offer-strip">🌸 Grand Opening Sale – Up to 40% OFF on All Sarees & Kurtis! Free Shipping Above ₹999 🌸</div>
+
+<!-- HEADER -->
+<header>
+  <div class="header-top">
+    <a href="#home" class="logo-wrap">
+      <img src="logo.png" alt="Prashant Enterprises Logo" class="logo-img" />
+      <div class="logo">
+        <span class="logo-name">PRASHANT ENTERPRISES</span>
+        <span class="logo-sub">Ethnic Wear for Every Woman</span>
+      </div>
+    </a>
+    <div class="header-actions">
+      <span style="color:rgba(255,255,255,.5);font-size:.8rem;">📞 9211624201</span>
+      <button class="btn-cart" onclick="toggleCart()">
+        🛍️ Cart <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </div>
+  </div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#sarees">Sarees</a>
+    <a href="#kurtis">Kurtis</a>
+    <a href="#offers">Offers</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-pattern"></div>
+  <div class="hero-mandala"></div>
+  <div class="hero-content">
+    <div class="hero-badge">✦ New Collection 2026 ✦</div>
+    <h1 class="hero-title">
+      Elegant <em>Sarees</em> &<br>Beautiful <em>Kurtis</em>
+    </h1>
+    <p class="hero-desc">
+      Discover the finest collection of handpicked silk sarees, designer kurtis,
+      and ethnic wear — crafted for the modern Indian woman.
+    </p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="document.getElementById('sarees').scrollIntoView({behavior:'smooth'})">Shop Sarees</button>
+      <button class="btn-outline" onclick="document.getElementById('kurtis').scrollIntoView({behavior:'smooth'})">Shop Kurtis</button>
+    </div>
+    <div class="hero-stats">
+      <div><div class="stat-num">500+</div><div class="stat-label">Designs</div></div>
+      <div><div class="stat-num">12K+</div><div class="stat-label">Happy Customers</div></div>
+      <div><div class="stat-num">4.9★</div><div class="stat-label">Rating</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">Browse By Style</div>
+    <h2 class="section-title">Shop Our Collections</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="categories">
+    <div class="cat-card" onclick="document.getElementById('sarees').scrollIntoView({behavior:'smooth'})">
+      <img class="cat-img" src="silk_Saree.webp" alt="Silk Sarees" onerror="this.style.background='#f5e6d3';this.src=''"/>
+      <div class="cat-overlay">
+        <div class="cat-title">Silk Sarees</div>
+        <div class="cat-count">120+ Designs</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('sarees').scrollIntoView({behavior:'smooth'})">
+      <img class="cat-img" src="cotton.jpg" alt="Cotton Sarees" onerror="this.style.background='#e8d8c0';this.src=''"/>
+      <div class="cat-overlay">
+        <div class="cat-title">Cotton Sarees</div>
+        <div class="cat-count">80+ Designs</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('kurtis').scrollIntoView({behavior:'smooth'})">
+      <img class="cat-img" src="designer_Kurtis.png" alt="Designer Kurtis" onerror="this.style.background='#dfc8b0';this.src=''"/>
+      <div class="cat-overlay">
+        <div class="cat-title">Designer Kurtis</div>
+        <div class="cat-count">150+ Designs</div>
+      </div>
+    </div>
+    <div class="cat-card" onclick="document.getElementById('kurtis').scrollIntoView({behavior:'smooth'})">
+      <img class="cat-img" src="pinted_Kurtis.webp" alt="Printed Kurtis" onerror="this.style.background='#c8b090';this.src=''"/>
+      <div class="cat-overlay">
+        <div class="cat-title">Printed Kurtis</div>
+        <div class="cat-count">200+ Designs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAREES SECTION -->
+<section class="section" id="sarees" style="background:#fff; padding-top:60px;">
+  <div class="section-header">
+    <div class="section-tag">Handpicked Collection</div>
+    <h2 class="section-title">Premium Sarees</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('sarees','all',this)">All Sarees</button>
+    <button class="filter-tab" onclick="filterProducts('sarees','silk',this)">Silk</button>
+    <button class="filter-tab" onclick="filterProducts('sarees','cotton',this)">Cotton</button>
+    <button class="filter-tab" onclick="filterProducts('sarees','georgette',this)">Georgette</button>
+    <button class="filter-tab" onclick="filterProducts('sarees','banarasi',this)">Banarasi</button>
+  </div>
+  <div class="products" id="sareesGrid"></div>
+</section>
+
+<!-- OFFER BANNER -->
+<section style="padding:20px 0 60px" id="offers">
+  <div class="offer-banner">
+    <h2>Flat <span>30% OFF</span> on All Banarasi Silk Sarees</h2>
+    <p>Limited time offer — Grab yours before they're gone!</p>
+    <button class="btn-primary" onclick="document.getElementById('sarees').scrollIntoView({behavior:'smooth'})">Shop Now →</button>
+  </div>
+</section>
+
+<!-- KURTIS SECTION -->
+<section class="section" id="kurtis">
+  <div class="section-header">
+    <div class="section-tag">Trendy & Comfortable</div>
+    <h2 class="section-title">Stylish Kurtis</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="filter-tabs">
+    <button class="filter-tab active" onclick="filterProducts('kurtis','all',this)">All Kurtis</button>
+    <button class="filter-tab" onclick="filterProducts('kurtis','anarkali',this)">Anarkali</button>
+    <button class="filter-tab" onclick="filterProducts('kurtis','straight',this)">Straight Cut</button>
+    <button class="filter-tab" onclick="filterProducts('kurtis','printed',this)">Printed</button>
+    <button class="filter-tab" onclick="filterProducts('kurtis','embroidered',this)">Embroidered</button>
+  </div>
+  <div class="products" id="kurtisGrid"></div>
+</section>
+
+<!-- FEATURES -->
+<section class="section" style="background:var(--blush); padding:60px 5vw;">
+  <div class="features-grid">
+    <div class="feature-card">
+      <div class="feature-icon">🚚</div>
+      <div class="feature-title">Free Shipping</div>
+      <div class="feature-desc">Free delivery on all orders above ₹999 across India.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔄</div>
+      <div class="feature-title">Easy Returns</div>
+      <div class="feature-desc">Hassle-free 7-day return and exchange policy.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">✅</div>
+      <div class="feature-title">Quality Assured</div>
+      <div class="feature-desc">Every piece is hand-inspected before dispatch.</div>
+    </div>
+    <div class="feature-card">
+      <div class="feature-icon">🔒</div>
+      <div class="feature-title">Secure Payment</div>
+      <div class="feature-desc">100% secure payments with UPI, cards & COD.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="section-header">
+    <div class="section-tag">Reach Us</div>
+    <h2 class="section-title">Contact Us</h2>
+    <div class="section-divider"></div>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <h3>We'd love to hear from you!</h3>
+      <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <div>
+          <div class="contact-label">Mobile</div>
+          <div class="contact-value"><a href="tel:9211624201">9211624201</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📧</span>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:prashantenterprises11@gmail.com">prashantenterprises11@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <div>
+          <div class="contact-label">Address</div>
+          <div class="contact-value">Shop No. 21, Ashok Nagar,<br>Baburam Ghosh Road,<br>Near Nanu Babu Market, Tollygunge,<br>Kolkata, West Bengal - 700040</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <span class="contact-icon">🕐</span>
+        <div>
+          <div class="contact-label">Working Hours</div>
+          <div class="contact-value">Mon – Sat: 10:00 AM – 7:00 PM</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <h3>Send an Enquiry</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Priya Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="tel" placeholder="9211624201"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Product Interest</label>
+        <select>
+          <option>Select category...</option>
+          <option>Silk Sarees</option>
+          <option>Cotton Sarees</option>
+          <option>Banarasi Sarees</option>
+          <option>Georgette Sarees</option>
+          <option>Anarkali Kurtis</option>
+          <option>Straight Cut Kurtis</option>
+          <option>Printed Kurtis</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us what you're looking for..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%" onclick="submitEnquiry()">Send Enquiry →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-head">
+        <img src="logo.png" alt="Prashant Enterprises Logo" class="footer-logo-img" />
+        <div class="logo-name">PRASHANT ENTERPRISES</div>
+      </div>
+      <p>Your trusted destination for premium Indian ethnic wear. We bring the finest sarees and kurtis from across India, right to your doorstep.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#sarees">Sarees</a></li>
+        <li><a href="#kurtis">Kurtis</a></li>
+        <li><a href="#offers">Offers</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Categories</h4>
+      <ul>
+        <li><a href="#">Silk Sarees</a></li>
+        <li><a href="#">Cotton Sarees</a></li>
+        <li><a href="#">Banarasi Sarees</a></li>
+        <li><a href="#">Anarkali Kurtis</a></li>
+        <li><a href="#">Printed Kurtis</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Size Guide</a></li>
+        <li><a href="#">Return Policy</a></li>
+        <li><a href="#">Shipping Info</a></li>
+        <li><a href="#contact">Contact Us</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 <span>PRASHANT ENTERPRISES</span>. All rights reserved.</span>
+    <span>Made with ❤️ for every Indian woman</span>
+  </div>
+</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-head">
+    <h3>Your Cart</h3>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems">
+    <div class="cart-empty">
+      <div class="empty-icon">🛍️</div>
+      <p>Your cart is empty</p>
+    </div>
+  </div>
+  <div class="cart-footer">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">₹0</span>
+    </div>
+    <button class="checkout-btn" onclick="checkout()">Proceed to Checkout →</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ── DATA ──
+const sareeProducts = [
+  { id:'s1', name:'Kanchipuram Silk Saree', fabric:'Pure Silk · Gold Zari', price:4499, original:6999, badge:'', type:'silk',
+    img:'1.kanchipuramsilksarees.jpg' },
+    { id:'s1', name:'Kanchipuram Silk Saree', fabric:'Pure Silk · Gold Zari', price:4499, original:6999, badge:'', type:'silk',
+    img:'2.kanchipuramsilksarees.jpg' },
+    { id:'s1', name:'Kanchipuram Silk Saree', fabric:'Pure Silk · Gold Zari', price:4499, original:6999, badge:'', type:'silk',
+    img:'3.kanchipuramsilksarees.jpg' },
+    { id:'s1', name:'Kanchipuram Silk Saree', fabric:'Pure Silk · Gold Zari', price:4499, original:6999, badge:'', type:'silk',
+    img:'4.kanchipuramsilksarees.jpg' },
+    { id:'s1', name:'Kanchipuram Silk Saree', fabric:'Pure Silk · Gold Zari', price:4499, original:6999, badge:'', type:'silk',
+    img:'5.kanchipuramsilksarees.jpg' },
+
+  { id:'s2', name:'Banarasi Brocade Saree', fabric:'Banarasi Silk · Red', price:3299, original:4499, badge:'hot', type:'banarasi',
+    img:'1.BanarasiBrocadeSaree.webp' },
+    { id:'s2', name:'Banarasi Brocade Saree', fabric:'Banarasi Silk · Red', price:3299, original:4499, badge:'hot', type:'banarasi',
+    img:'2.BanarasiBrocadeSaree.webp' },
+    { id:'s2', name:'Banarasi Brocade Saree', fabric:'Banarasi Silk · Red', price:3299, original:4499, badge:'hot', type:'banarasi',
+    img:'3.BanarasiBrocadeSaree.webp' },
+    { id:'s2', name:'Banarasi Brocade Saree', fabric:'Banarasi Silk · Red', price:3299, original:4499, badge:'hot', type:'banarasi',
+    img:'4.BanarasiBrocadeSaree.webp' },
+    { id:'s2', name:'Banarasi Brocade Saree', fabric:'Banarasi Silk · Red', price:3299, original:4499, badge:'hot', type:'banarasi',
+    img:'5.BanarasiBrocadeSaree.webp' },
+    
+  { id:'s3', name:'Pure Cotton Handloom', fabric:'Handloom Cotton · Indigo', price:1299, original:1999, badge:'new', type:'cotton',
+    img:'1.PureCottonHandloom.webp' },
+    { id:'s3', name:'Pure Cotton Handloom', fabric:'Handloom Cotton · Indigo', price:1299, original:1999, badge:'new', type:'cotton',
+    img:'2.PureCottonHandloom.webp' },
+    { id:'s3', name:'Pure Cotton Handloom', fabric:'Handloom Cotton · Indigo', price:1299, original:1999, badge:'new', type:'cotton',
+    img:'3.PureCottonHandloom.webp' },
+    { id:'s3', name:'Pure Cotton Handloom', fabric:'Handloom Cotton · Indigo', price:1299, original:1999, badge:'new', type:'cotton',
+    img:'4.PureCottonHandloom.webp' },
+    { id:'s3', name:'Pure Cotton Handloom', fabric:'Handloom Cotton · Indigo', price:1299, original:1999, badge:'new', type:'cotton',
+    img:'5.PureCottonHandloom.webp' },
+
+  { id:'s4', name:'Georgette Party Saree', fabric:'Georgette · Printed', price:2199, original:3499, badge:'', type:'georgette',
+    img:'1.GeorgettePartySaree.webp' },
+    { id:'s4', name:'Georgette Party Saree', fabric:'Georgette · Printed', price:2199, original:3499, badge:'', type:'georgette',
+    img:'2.GeorgettePartySaree.webp' },
+    { id:'s4', name:'Georgette Party Saree', fabric:'Georgette · Printed', price:2199, original:3499, badge:'', type:'georgette',
+    img:'3.GeorgettePartySaree.webp' },
+    { id:'s4', name:'Georgette Party Saree', fabric:'Georgette · Printed', price:2199, original:3499, badge:'', type:'georgette',
+    img:'4.GeorgettePartySaree.webp' },
+    { id:'s4', name:'Georgette Party Saree', fabric:'Georgette · Printed', price:2199, original:3499, badge:'', type:'georgette',
+    img:'5.GeorgettePartySaree.webp' },
+
+  { id:'s5', name:'Mysore Silk Saree', fabric:'Pure Silk · Cream Gold', price:5499, original:7999, badge:'hot', type:'silk',
+    img:'1.MysoreSilkSaree.avif' },
+    { id:'s5', name:'Mysore Silk Saree', fabric:'Pure Silk · Cream Gold', price:5499, original:7999, badge:'hot', type:'silk',
+    img:'2.MysoreSilkSaree.avif' },
+    { id:'s5', name:'Mysore Silk Saree', fabric:'Pure Silk · Cream Gold', price:5499, original:7999, badge:'hot', type:'silk',
+    img:'3.MysoreSilkSaree.avif' },
+    { id:'s5', name:'Mysore Silk Saree', fabric:'Pure Silk · Cream Gold', price:5499, original:7999, badge:'hot', type:'silk',
+    img:'4.MysoreSilkSaree.avif' },
+    { id:'s5', name:'Mysore Silk Saree', fabric:'Pure Silk · Cream Gold', price:5499, original:7999, badge:'hot', type:'silk',
+    img:'5.MysoreSilkSaree.avif' },
+
+  { id:'s6', name:'Tant Cotton Saree', fabric:'Tant Cotton · Soft Pink', price:899, original:1499, badge:'new', type:'cotton',
+    img:'1.TantCottonSaree.jpg' },
+    { id:'s6', name:'Tant Cotton Saree', fabric:'Tant Cotton · Soft Pink', price:899, original:1499, badge:'new', type:'cotton',
+    img:'2.TantCottonSaree.jpg' },
+    { id:'s6', name:'Tant Cotton Saree', fabric:'Tant Cotton · Soft Pink', price:899, original:1499, badge:'new', type:'cotton',
+    img:'3.TantCottonSaree.jpg' },
+    { id:'s6', name:'Tant Cotton Saree', fabric:'Tant Cotton · Soft Pink', price:899, original:1499, badge:'new', type:'cotton',
+    img:'4.TantCottonSaree.jpg' },
+    { id:'s6', name:'Tant Cotton Saree', fabric:'Tant Cotton · Soft Pink', price:899, original:1499, badge:'new', type:'cotton',
+    img:'5.TantCottonSaree.jpg' },
+
+  { id:'s7', name:'Chiffon Printed Saree', fabric:'Chiffon · Floral Print', price:1599, original:2599, badge:'', type:'georgette',
+    img:'1.ChiffonPrintedSaree.jpg' },
+    { id:'s7', name:'Chiffon Printed Saree', fabric:'Chiffon · Floral Print', price:1599, original:2599, badge:'', type:'georgette',
+    img:'2.ChiffonPrintedSaree.jpg' },
+    { id:'s7', name:'Chiffon Printed Saree', fabric:'Chiffon · Floral Print', price:1599, original:2599, badge:'', type:'georgette',
+    img:'3.ChiffonPrintedSaree.jpg' },
+    { id:'s7', name:'Chiffon Printed Saree', fabric:'Chiffon · Floral Print', price:1599, original:2599, badge:'', type:'georgette',
+    img:'4.ChiffonPrintedSaree.jpg' },
+    { id:'s7', name:'Chiffon Printed Saree', fabric:'Chiffon · Floral Print', price:1599, original:2599, badge:'', type:'georgette',
+    img:'5.ChiffonPrintedSaree.jpg' },
+
+    { id:'s8', name:'Patola Silk Saree', fabric:'Silk · Geometric Weave', price:6999, original:9999, badge:'', type:'silk',
+    img:'1.PatolaSilkSaree.webp' },
+    { id:'s8', name:'Patola Silk Saree', fabric:'Silk · Geometric Weave', price:6999, original:9999, badge:'', type:'silk',
+    img:'2.PatolaSilkSaree.webp' },
+    { id:'s8', name:'Patola Silk Saree', fabric:'Silk · Geometric Weave', price:6999, original:9999, badge:'', type:'silk',
+    img:'1.PatolaSilkSaree.webp' },
+    { id:'s8', name:'Patola Silk Saree', fabric:'Silk · Geometric Weave', price:6999, original:9999, badge:'', type:'silk',
+    img:'2.PatolaSilkSaree.webp' },
+];
+
+const kurtiProducts = [
+  { id:'k1', name:'Anarkali Embroidered Kurti', fabric:'Rayon · Floral Embroidery', price:1199, original:1899, badge:'hot', type:'anarkali',
+    img:'https://fashor.com/cdn/shop/files/23233_3.jpg?v=1734323145&width=1445' },
+    { id:'k1', name:'Anarkali Embroidered Kurti', fabric:'Rayon · Floral Embroidery', price:1199, original:1899, badge:'hot', type:'anarkali',
+    img:'https://www.libas.in/cdn/shop/files/pink-embroidered-georgette-anarkali-kurta-with-churidar-and-dupatta-libas-1-27530665328790.jpg?v=1756186161' },
+    { id:'k1', name:'Anarkali Embroidered Kurti', fabric:'Rayon · Floral Embroidery', price:1199, original:1899, badge:'hot', type:'anarkali',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSR3S0bDC4jsPY1rRCoKCiZfbRpIMpfCAWHLhNZCBGo0H8SSs2U6jQyrXs&s=10' },
+    { id:'k1', name:'Anarkali Embroidered Kurti', fabric:'Rayon · Floral Embroidery', price:1199, original:1899, badge:'hot', type:'anarkali',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSTXnOIgzPQ3t60K12mSFRLoGFguFbg0YQoPg&s' },
+    { id:'k1', name:'Anarkali Embroidered Kurti', fabric:'Rayon · Floral Embroidery', price:1199, original:1899, badge:'hot', type:'anarkali',
+    img:'https://www.libas.in/cdn/shop/files/pink-embroidered-georgette-anarkali-kurta-with-churidar-and-dupatta-libas-1-27530665328790.jpg?v=1756186161' },
+
+  { id:'k2', name:'Block Print Straight Kurti', fabric:'Cotton · Hand Block Print', price:699, original:1099, badge:'new', type:'printed',
+    img:'https://thevishnu.in/cdn/shop/products/Frame85.png?v=1678540520&width=360' },
+    { id:'k2', name:'Block Print Straight Kurti', fabric:'Cotton · Hand Block Print', price:699, original:1099, badge:'new', type:'printed',
+    img:'https://static.cilory.com/740492-thickbox_default/block-print-pure-cotton-straight-kurti.jpg' },
+    { id:'k2', name:'Block Print Straight Kurti', fabric:'Cotton · Hand Block Print', price:699, original:1099, badge:'new', type:'printed',
+    img:'https://fashor.com/cdn/shop/files/25208_1.jpg?v=1749481311&width=1445' },
+    { id:'k2', name:'Block Print Straight Kurti', fabric:'Cotton · Hand Block Print', price:699, original:1099, badge:'new', type:'printed',
+    img:'https://ojjascrafts.com/cdn/shop/files/JB-390-1.jpg?v=1745248234' },
+    { id:'k2', name:'Block Print Straight Kurti', fabric:'Cotton · Hand Block Print', price:699, original:1099, badge:'new', type:'printed',
+    img:'https://sukritistore.com/cdn/shop/files/1_1a5a9739-4873-4e9c-a164-1ed6640b6e93.jpg?v=1689322710' },
+
+  { id:'k3', name:'Palazzo Anarkali Set', fabric:'Georgette · With Dupatta', price:1499, original:2299, badge:'', type:'anarkali',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcReoxLgltjhrUHcnjs7T-jfIujfK9-7ib43VA&s' },
+    { id:'k3', name:'Palazzo Anarkali Set', fabric:'Georgette · With Dupatta', price:1499, original:2299, badge:'', type:'anarkali',
+    img:'https://juniperfashion.com/cdn/shop/files/Juniper_Black_Ethnic_Motif_Printed_Georgette_Anarkali_Kurta_Palazzo_Set_With_Buttons_-2167957.jpg?v=1765378001&width=1080' },
+    { id:'k3', name:'Palazzo Anarkali Set', fabric:'Georgette · With Dupatta', price:1499, original:2299, badge:'', type:'anarkali',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSh_JDjLwDlQo6aIZvOEnnzNeFP-f0hHBeuuQ&s' },
+    { id:'k3', name:'Palazzo Anarkali Set', fabric:'Georgette · With Dupatta', price:1499, original:2299, badge:'', type:'anarkali',
+    img:'https://www.hatheli.com/cdn/shop/products/425SETCR_3_b19876c2-7dc9-4941-a6f7-552101e7ce02.jpg?v=1655300195' },
+    { id:'k3', name:'Palazzo Anarkali Set', fabric:'Georgette · With Dupatta', price:1499, original:2299, badge:'', type:'anarkali',
+    img:'https://images.biba.in/dw/image/v2/BKQK_PRD/on/demandware.static/-/Sites-biba-product-catalog/default/dwe5d3a34c/images/aw23/skdasrtd9080aw23red_1.jpg?sw=502&sh=753&q=100&strip=false' },
+
+  { id:'k4', name:'Lucknowi Chikankari Kurti', fabric:'Cotton · Chikankari Work', price:999, original:1599, badge:'hot', type:'embroidered',
+    img:'https://lucknowichikan.com/cdn/shop/files/image00010.jpg?v=1724034646&width=420' },
+    { id:'k4', name:'Lucknowi Chikankari Kurti', fabric:'Cotton · Chikankari Work', price:999, original:1599, badge:'hot', type:'embroidered',
+    img:'https://bucketforada.s3.ap-south-1.amazonaws.com/uploads/all/64ff03c87d9401694434248.webp' },
+    { id:'k4', name:'Lucknowi Chikankari Kurti', fabric:'Cotton · Chikankari Work', price:999, original:1599, badge:'hot', type:'embroidered',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQzSbwi5JPa1wL8fEen8s3IV5Idkv33kS1tWQ&s' },
+    { id:'k4', name:'Lucknowi Chikankari Kurti', fabric:'Cotton · Chikankari Work', price:999, original:1599, badge:'hot', type:'embroidered',
+    img:'https://inayakhan.shop/cdn/shop/files/yellow-premium-modal-lucknowi-chikankari-kurti-and-rayon-plazo-set-inayakhan-shop-2.jpg?v=1718875483&width=1946' },
+    { id:'k4', name:'Lucknowi Chikankari Kurti', fabric:'Cotton · Chikankari Work', price:999, original:1599, badge:'hot', type:'embroidered',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTShAL78LU4OPMlWyoJ0eX5mcMS4J4OJDOs6Q&s' },
+
+  { id:'k5', name:'Kurti Pant Dupatta Set', fabric:'Rayon · 3-Piece Set', price:1799, original:2799, badge:'new', type:'straight',
+    img:'https://www.fabfunda.com/product-img/hand-block-print-red-kurti-pan-1717847978.jpeg' },
+    { id:'k5', name:'Kurti Pant Dupatta Set', fabric:'Rayon · 3-Piece Set', price:1799, original:2799, badge:'new', type:'straight',
+    img:'https://monamaar.com/cdn/shop/products/b1_1_a6731a43-eac0-492c-b857-b49eb05488ff.jpg?v=1769507001&width=720' },
+    { id:'k5', name:'Kurti Pant Dupatta Set', fabric:'Rayon · 3-Piece Set', price:1799, original:2799, badge:'new', type:'straight',
+    img:'https://ethenika.com/cdn/shop/files/rn-image_picker_lib_temp_b8adcb71-3220-481a-b342-2ffca4452012.jpg?v=1743004577' },
+    { id:'k5', name:'Kurti Pant Dupatta Set', fabric:'Rayon · 3-Piece Set', price:1799, original:2799, badge:'new', type:'straight',
+    img:'https://www.fabfunda.com/product-img/hand-block-print-red-kurti-pan-1717847978.jpeg' },
+    { id:'k5', name:'Kurti Pant Dupatta Set', fabric:'Rayon · 3-Piece Set', price:1799, original:2799, badge:'new', type:'straight',
+    img:'https://cdn.sapnaaz.com/uploads/2024/05/16121758/MV0026-2.webp' },
+
+  { id:'k6', name:'Mirror Work Kurti', fabric:'Silk Blend · Mirror Work', price:1349, original:1999, badge:'', type:'embroidered',
+    img:'https://images.unsplash.com/photo-1583391733956-3750e0ff4e8b?w=400&q=80' },
+    { id:'k6', name:'Mirror Work Kurti', fabric:'Silk Blend · Mirror Work', price:1349, original:1999, badge:'', type:'embroidered',
+    img:'https://sukritistore.com/cdn/shop/files/1_13bfcbf6-d598-4323-ba7c-b87b1546338d.jpg?v=1701447878' },
+    { id:'k6', name:'Mirror Work Kurti', fabric:'Silk Blend · Mirror Work', price:1349, original:1999, badge:'', type:'embroidered',
+    img:'https://okhai.org/cdn/shop/products/Lks22A26460_2.jpg?v=1754287533' },
+    { id:'k6', name:'Mirror Work Kurti', fabric:'Silk Blend · Mirror Work', price:1349, original:1999, badge:'', type:'embroidered',
+    img:'https://5.imimg.com/data5/SELLER/Default/2022/9/AZ/JY/FG/159595929/dsc-7029-1-500x500.jpg' },
+    { id:'k6', name:'Mirror Work Kurti', fabric:'Silk Blend · Mirror Work', price:1349, original:1999, badge:'', type:'embroidered',
+    img:'https://cdn.shopify.com/s/files/1/0584/3406/0420/files/y7_bc9e73bd-e4ad-4b19-9a76-5a5d7810e354.jpg?v=1699872664' },
+
+  { id:'k7', name:'Straight Casual Kurti', fabric:'Cotton Blend · Casual', price:549, original:899, badge:'', type:'straight',
+    img:'https://images.meesho.com/images/products/585324947/ro51q_512.webp?width=512' },
+    { id:'k7', name:'Straight Casual Kurti', fabric:'Cotton Blend · Casual', price:549, original:899, badge:'', type:'straight',
+    img:'https://assets2.andaazfashion.com/media/catalog/product/b/r/bright-green-cotton-straight-cut-kurti-for-casual-wear-lkv004559-1.jpg' },
+    { id:'k7', name:'Straight Casual Kurti', fabric:'Cotton Blend · Casual', price:549, original:899, badge:'', type:'straight',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQQh4cmdzzwX9TW5whyfaWDBqXv6TfWNCb4VQ&s' },
+    { id:'k7', name:'Straight Casual Kurti', fabric:'Cotton Blend · Casual', price:549, original:899, badge:'', type:'straight',
+    img:'https://www.anokhifashions.com/VendorAssets/1033/StoreImages/Large/13805375BLUE.jpg' },
+    { id:'k7', name:'Straight Casual Kurti', fabric:'Cotton Blend · Casual', price:549, original:899, badge:'', type:'straight',
+    img:'https://static.cilory.com/687851-thickbox_default/lace-detailed-cotton-printed-straight-kurti-by-kiasha.jpg.webp' },
+
+  { id:'k8', name:'Floral Printed Kurti', fabric:'Rayon · Summer Print', price:649, original:999, badge:'new', type:'printed',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRx1cBRSXMqHgWx94I641a29vlT3DP4CCsiTQ&s' },
+    { id:'k8', name:'Floral Printed Kurti', fabric:'Rayon · Summer Print', price:649, original:999, badge:'new', type:'printed',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRnGPRfEq32fIeBqOJRWWswJO9AULYybC0UTQ&s' },
+    { id:'k8', name:'Floral Printed Kurti', fabric:'Rayon · Summer Print', price:649, original:999, badge:'new', type:'printed',
+    img:'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQqvwZw6So2fC5XLWoiIXRk8tuwRxkypxKdRQ&s' },
+    { id:'k8', name:'Floral Printed Kurti', fabric:'Rayon · Summer Print', price:649, original:999, badge:'new', type:'printed',
+    img:'https://www.sujatra.com/cdn/shop/files/1H2A7392.jpg?v=1685715063&width=1445' },
+    { id:'k8', name:'Floral Printed Kurti', fabric:'Rayon · Summer Print', price:649, original:999, badge:'new', type:'printed',
+    img:'https://5.imimg.com/data5/ECOM/Default/2023/2/XW/WT/RE/52326283/anokherang-combos-pine-green-floral-printed-silk-kurti-with-straight-pants-37653259256057.jpg' },
+];
+
+let cart = [];
+let wishlist = new Set();
+
+// ── RENDER PRODUCTS ──
+function renderProducts(containerId, products) {
+  const grid = document.getElementById(containerId);
+  grid.innerHTML = products.map(p => `
+    <div class="product-card" id="card-${p.id}">
+      <div class="product-img-wrap">
+        <img class="product-img" src="${p.img}" alt="${p.name}"
+          onerror="this.parentNode.style.background='var(--blush)';this.style.display='none'"/>
+        ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge==='hot'?'🔥 Hot':'✨ New'}</span>` : ''}
+        <button class="wishlist-btn ${wishlist.has(p.id)?'active':''}" id="wish-${p.id}" onclick="toggleWish('${p.id}')">
+          ${wishlist.has(p.id)?'❤️':'🤍'}
+        </button>
+      </div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-fabric">${p.fabric}</div>
+        <div class="product-footer">
+          <div>
+            <span class="price">₹${p.price.toLocaleString()}</span>
+            <span class="price-original">₹${p.original.toLocaleString()}</span>
+          </div>
+          <button class="add-btn" onclick="addToCart(${JSON.stringify(p).replace(/'/g,"'")})">Add +</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterProducts(section, type, btn) {
+  const isAll = type === 'all';
+  const data = section === 'sarees' ? sareeProducts : kurtiProducts;
+  const filtered = isAll ? data : data.filter(p => p.type === type);
+  renderProducts(section + 'Grid', filtered);
+
+  btn.closest('.filter-tabs').querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── CART ──
+function addToCart(product) {
+  const existing = cart.find(i => i.id === product.id);
+  if (existing) existing.qty++;
+  else cart.push({...product, qty: 1});
+  updateCartUI();
+  showToast(`✓ ${product.name} added to cart!`);
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  document.getElementById('cartTotal').textContent = '₹' + total.toLocaleString();
+
+  const itemsDiv = document.getElementById('cartItems');
+  if (cart.length === 0) {
+    itemsDiv.innerHTML = '<div class="cart-empty"><div class="empty-icon">🛍️</div><p>Your cart is empty</p></div>';
+    return;
+  }
+  itemsDiv.innerHTML = cart.map(item => `
+    <div class="cart-item">
+      <img class="cart-item-img" src="${item.img}" alt="${item.name}" onerror="this.style.background='var(--blush)';this.src=''"/>
+      <div class="cart-item-info">
+        <div class="cart-item-name">${item.name}</div>
+        <div class="cart-item-price">₹${item.price.toLocaleString()}</div>
+        <div class="cart-item-qty">
+          <button class="qty-btn" onclick="changeQty('${item.id}',-1)">−</button>
+          <span>${item.qty}</span>
+          <button class="qty-btn" onclick="changeQty('${item.id}',1)">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(i => i.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+  updateCartUI();
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function checkout() {
+  if (cart.length === 0) { showToast('Your cart is empty!'); return; }
+  showToast('🎉 Order placed! We will call you shortly.');
+  cart = [];
+  updateCartUI();
+  toggleCart();
+}
+
+// ── WISHLIST ──
+function toggleWish(id) {
+  if (wishlist.has(id)) { wishlist.delete(id); showToast('Removed from wishlist'); }
+  else { wishlist.add(id); showToast('❤️ Added to wishlist!'); }
+  const btn = document.getElementById('wish-' + id);
+  if (btn) {
+    btn.classList.toggle('active', wishlist.has(id));
+    btn.textContent = wishlist.has(id) ? '❤️' : '🤍';
+  }
+}
+
+// ── TOAST ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+// ── ENQUIRY ──
+function submitEnquiry() {
+  showToast('✅ Enquiry sent! We will contact you soon.');
+}
+
+// ── INIT ──
+renderProducts('sareesGrid', sareeProducts);
+renderProducts('kurtisGrid', kurtiProducts);
+</script>
+</body>
+</html>
